@@ -1,0 +1,4 @@
+.venv/
+__pycache__/
+data/abcd_v1.1.json.gz
+.DS_Store
