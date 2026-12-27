@@ -1,0 +1,355 @@
+{
+  "n": 200,
+  "tiers": {
+    "faq": 61,
+    "integration": 128,
+    "human": 11
+  },
+  "human_reasons": {
+    "policy_exception": 5,
+    "missing_information": 3,
+    "judgment_or_negotiation": 1,
+    "technical_investigation": 1,
+    "emotional_customer": 1
+  },
+  "intent_accuracy": 0.78,
+  "intent_correct": 156,
+  "per_flow_accuracy": {
+    "account_access": {
+      "correct": 22,
+      "total": 25
+    },
+    "manage_account": {
+      "correct": 3,
+      "total": 12
+    },
+    "order_issue": {
+      "correct": 18,
+      "total": 23
+    },
+    "product_defect": {
+      "correct": 20,
+      "total": 20
+    },
+    "purchase_dispute": {
+      "correct": 12,
+      "total": 18
+    },
+    "shipping_issue": {
+      "correct": 14,
+      "total": 21
+    },
+    "single_item_query": {
+      "correct": 21,
+      "total": 21
+    },
+    "storewide_query": {
+      "correct": 16,
+      "total": 22
+    },
+    "subscription_inquiry": {
+      "correct": 15,
+      "total": 23
+    },
+    "troubleshoot_site": {
+      "correct": 15,
+      "total": 15
+    }
+  },
+  "top_confusions": [
+    {
+      "label": "subscription_inquiry",
+      "predicted": "purchase_dispute",
+      "count": 7
+    },
+    {
+      "label": "manage_account",
+      "predicted": "purchase_dispute",
+      "count": 5
+    },
+    {
+      "label": "order_issue",
+      "predicted": "shipping_issue",
+      "count": 5
+    },
+    {
+      "label": "shipping_issue",
+      "predicted": "order_issue",
+      "count": 4
+    },
+    {
+      "label": "manage_account",
+      "predicted": "subscription_inquiry",
+      "count": 4
+    }
+  ],
+  "intent_by_tier": {
+    "account_access": {
+      "integration": 24,
+      "faq": 1
+    },
+    "manage_account": {
+      "human": 2,
+      "integration": 10
+    },
+    "order_issue": {
+      "integration": 23
+    },
+    "product_defect": {
+      "integration": 18,
+      "human": 2
+    },
+    "purchase_dispute": {
+      "integration": 12,
+      "faq": 3,
+      "human": 3
+    },
+    "shipping_issue": {
+      "integration": 20,
+      "human": 1
+    },
+    "single_item_query": {
+      "faq": 21
+    },
+    "storewide_query": {
+      "faq": 20,
+      "integration": 2
+    },
+    "subscription_inquiry": {
+      "integration": 19,
+      "human": 3,
+      "faq": 1
+    },
+    "troubleshoot_site": {
+      "faq": 15
+    }
+  },
+  "sentiment_by_tier": {
+    "calm": {
+      "faq": 55,
+      "integration": 113,
+      "human": 3
+    },
+    "confused": {
+      "human": 2,
+      "integration": 6,
+      "faq": 1
+    },
+    "frustrated": {
+      "integration": 8,
+      "faq": 5,
+      "human": 4
+    },
+    "angry": {
+      "integration": 1,
+      "human": 2
+    }
+  },
+  "build_order": [
+    {
+      "action": null,
+      "added": 61,
+      "cumulative": 61,
+      "share": 0.305
+    },
+    {
+      "action": "lookup_order_or_account",
+      "added": 5,
+      "cumulative": 66,
+      "share": 0.33
+    },
+    {
+      "action": "verify_identity",
+      "added": 24,
+      "cumulative": 90,
+      "share": 0.45
+    },
+    {
+      "action": "reset_credentials",
+      "added": 22,
+      "cumulative": 112,
+      "share": 0.56
+    },
+    {
+      "action": "issue_refund_or_credit",
+      "added": 20,
+      "cumulative": 132,
+      "share": 0.66
+    },
+    {
+      "action": "update_or_cancel_order",
+      "added": 18,
+      "cumulative": 150,
+      "share": 0.75
+    },
+    {
+      "action": "manage_subscription_or_payment",
+      "added": 16,
+      "cumulative": 166,
+      "share": 0.83
+    },
+    {
+      "action": "process_return_or_exchange",
+      "added": 8,
+      "cumulative": 174,
+      "share": 0.87
+    },
+    {
+      "action": "update_account_details",
+      "added": 7,
+      "cumulative": 181,
+      "share": 0.905
+    },
+    {
+      "action": "apply_promo_or_price_adjustment",
+      "added": 6,
+      "cumulative": 187,
+      "share": 0.935
+    },
+    {
+      "action": "check_product_or_inventory_data",
+      "added": 2,
+      "cumulative": 189,
+      "share": 0.945
+    }
+  ],
+  "examples": {
+    "judgment_or_negotiation": [
+      {
+        "id": "10394",
+        "intent": "purchase_dispute",
+        "intent_detail": "Wants price match on shirt $30 cheaper elsewhere",
+        "automation_tier": "human",
+        "needed_actions": [
+          "lookup_order_or_account",
+          "verify_identity",
+          "apply_promo_or_price_adjustment"
+        ],
+        "human_reason": "judgment_or_negotiation",
+        "customer_sentiment": "frustrated",
+        "evidence": "$30 more than the competition is a pretty drastic change! Don't you offer price match?",
+        "suggested_fix": "Publish a clear price-match policy the bot can apply, with a fast handoff to a manager when the customer refuses the standard offer."
+      }
+    ],
+    "policy_exception": [
+      {
+        "id": "1142",
+        "intent": "product_defect",
+        "intent_detail": "Return a stained shirt outside the 90-day window",
+        "automation_tier": "human",
+        "needed_actions": [
+          "lookup_order_or_account",
+          "verify_identity",
+          "apply_promo_or_price_adjustment"
+        ],
+        "human_reason": "policy_exception",
+        "customer_sentiment": "frustrated",
+        "evidence": "I won't be shopping here again if you can't make an exception.",
+        "suggested_fix": "Define a goodwill rule for returns just past the window so the bot can offer it consistently."
+      },
+      {
+        "id": "4116",
+        "intent": "subscription_inquiry",
+        "intent_detail": "Extension on subscription bill due to money trouble",
+        "automation_tier": "human",
+        "needed_actions": [
+          "lookup_order_or_account",
+          "verify_identity",
+          "manage_subscription_or_payment"
+        ],
+        "human_reason": "policy_exception",
+        "customer_sentiment": "calm",
+        "evidence": "is there anything else you can do? I can pay this bill, and I want to, I just need more time",
+        "suggested_fix": "Define a hardship extension policy the bot can apply, or route these straight to a manager."
+      },
+      {
+        "id": "4768",
+        "intent": "shipping_issue",
+        "intent_detail": "Order 5 days past estimated delivery",
+        "automation_tier": "human",
+        "needed_actions": [
+          "lookup_order_or_account",
+          "verify_identity",
+          "update_or_cancel_order"
+        ],
+        "human_reason": "policy_exception",
+        "customer_sentiment": "frustrated",
+        "evidence": "it's been 5 days past the estimated delivery date.",
+        "suggested_fix": "Define when a reship is allowed before 7 days so the bot can grant it without a human."
+      }
+    ],
+    "emotional_customer": [
+      {
+        "id": "3569",
+        "intent": "single_item_query",
+        "intent_detail": "Furious that a Guess jacket is out of stock",
+        "automation_tier": "human",
+        "needed_actions": [
+          "check_product_or_inventory_data"
+        ],
+        "human_reason": "emotional_customer",
+        "customer_sentiment": "angry",
+        "evidence": "I want it to be FORMALLY RECORDED that I am fed up",
+        "suggested_fix": "Give the bot back-ordering and restock dates, and route customers this angry to a person."
+      }
+    ],
+    "missing_information": [
+      {
+        "id": "4548",
+        "intent": "subscription_inquiry",
+        "intent_detail": "Check whether subscription was removed",
+        "automation_tier": "human",
+        "needed_actions": [
+          "lookup_order_or_account",
+          "verify_identity"
+        ],
+        "human_reason": "missing_information",
+        "customer_sentiment": "confused",
+        "evidence": "I don't have my account ID handy.",
+        "suggested_fix": "Let customers verify with address or email when they don't have their account ID."
+      },
+      {
+        "id": "524",
+        "intent": "product_defect",
+        "intent_detail": "Status of a refund without order details",
+        "automation_tier": "human",
+        "needed_actions": [
+          "lookup_order_or_account"
+        ],
+        "human_reason": "missing_information",
+        "customer_sentiment": "calm",
+        "evidence": "all I have is the email of safzal41@email.com",
+        "suggested_fix": "Let customers check refund status with just their email."
+      },
+      {
+        "id": "8680",
+        "intent": "subscription_inquiry",
+        "intent_detail": "Subscription removed and wants it back",
+        "automation_tier": "human",
+        "needed_actions": [
+          "lookup_order_or_account"
+        ],
+        "human_reason": "missing_information",
+        "customer_sentiment": "confused",
+        "evidence": "I don't actually have these numbers available to me...",
+        "suggested_fix": "Let customers verify with other details so subscription questions don't stall without IDs."
+      }
+    ],
+    "technical_investigation": [
+      {
+        "id": "7811",
+        "intent": "purchase_dispute",
+        "intent_detail": "Charged twice for subscription but system shows no error",
+        "automation_tier": "human",
+        "needed_actions": [
+          "lookup_order_or_account",
+          "verify_identity"
+        ],
+        "human_reason": "technical_investigation",
+        "customer_sentiment": "frustrated",
+        "evidence": "But how was I charged twice for the subscription?",
+        "suggested_fix": "Let the bot see payment processor records, not just the order system, so mismatches with bank statements can be explained."
+      }
+    ]
+  }
+}
